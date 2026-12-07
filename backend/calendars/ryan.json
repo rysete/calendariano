@@ -1,23 +1,129 @@
 {
   "name": "RYAN",
   "turno": "14x22",
-  "month_name": "Novembro 2026",
+  "month_name": "Dezembro 2026",
   "escala": [
     {
-      "date": "2026-11-01",
+      "date": "2026-12-01",
       "day": 1,
+      "weekday": "terça",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "day": 2,
+      "weekday": "quarta",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "day": 3,
+      "weekday": "quinta",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "day": 4,
+      "weekday": "sexta",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "day": 5,
+      "weekday": "sábado",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "day": 6,
       "weekday": "domingo",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
+        "GUSTAVO",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "day": 7,
+      "weekday": "segunda",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-02",
-      "day": 2,
-      "weekday": "segunda",
+      "date": "2026-12-08",
+      "day": 8,
+      "weekday": "terça",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "day": 9,
+      "weekday": "quarta",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "day": 10,
+      "weekday": "quinta",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
@@ -26,213 +132,84 @@
       ]
     },
     {
-      "date": "2026-11-03",
-      "day": 3,
-      "weekday": "terça",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-04",
-      "day": 4,
-      "weekday": "quarta",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO",
-        "MATHEUS"
-      ]
-    },
-    {
-      "date": "2026-11-05",
-      "day": 5,
-      "weekday": "quinta",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-06",
-      "day": 6,
-      "weekday": "sexta",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-07",
-      "day": 7,
-      "weekday": "sábado",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "MATHEUS"
-      ]
-    },
-    {
-      "date": "2026-11-08",
-      "day": 8,
-      "weekday": "domingo",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO"
-      ]
-    },
-    {
-      "date": "2026-11-09",
-      "day": 9,
-      "weekday": "segunda",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-10",
-      "day": 10,
-      "weekday": "terça",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-11",
+      "date": "2026-12-11",
       "day": 11,
-      "weekday": "quarta",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-12",
-      "day": 12,
-      "weekday": "quinta",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO"
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "day": 13,
       "weekday": "sexta",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
         "BIANCA",
-        "MATHEUS",
-        "PATRICIA"
+        "GUSTAVO",
+        "MATHEUS"
       ]
     },
     {
-      "date": "2026-11-14",
-      "day": 14,
+      "date": "2026-12-12",
+      "day": 12,
       "weekday": "sábado",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
-        "GUSTAVO",
-        "MATHEUS",
+        "BIANCA",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-15",
-      "day": 15,
+      "date": "2026-12-13",
+      "day": 13,
       "weekday": "domingo",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-16",
-      "day": 16,
-      "weekday": "segunda",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
         "BIANCA",
-        "GUSTAVO"
+        "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-17",
-      "day": 17,
+      "date": "2026-12-14",
+      "day": 14,
+      "weekday": "segunda",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "day": 15,
       "weekday": "terça",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
-        "BIANCA",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-18",
-      "day": 18,
-      "weekday": "quarta",
-      "status": "FOLGA",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
         "GUSTAVO",
         "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-19",
-      "day": 19,
+      "date": "2026-12-16",
+      "day": 16,
+      "weekday": "quarta",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "day": 17,
       "weekday": "quinta",
       "status": "TRABALHO",
       "start_time": "14:00",
@@ -240,52 +217,115 @@
       "colegas": [
         "BIANCA",
         "GUSTAVO",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "day": 18,
+      "weekday": "sexta",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-20",
+      "date": "2026-12-19",
+      "day": 19,
+      "weekday": "sábado",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "day": 20,
+      "weekday": "domingo",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "day": 21,
+      "weekday": "segunda",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "day": 22,
+      "weekday": "terça",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "day": 23,
+      "weekday": "quarta",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "MATHEUS",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "day": 24,
+      "weekday": "quinta",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "day": 25,
       "weekday": "sexta",
       "status": "FERIADO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
+        "BIANCA",
         "GUSTAVO",
-        "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-21",
-      "day": 21,
+      "date": "2026-12-26",
+      "day": 26,
       "weekday": "sábado",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-22",
-      "day": 22,
-      "weekday": "domingo",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "MATHEUS"
-      ]
-    },
-    {
-      "date": "2026-11-23",
-      "day": 23,
-      "weekday": "segunda",
       "status": "FOLGA",
       "start_time": "14:00",
       "end_time": "22:00",
@@ -296,89 +336,64 @@
       ]
     },
     {
-      "date": "2026-11-24",
-      "day": 24,
+      "date": "2026-12-27",
+      "day": 27,
+      "weekday": "domingo",
+      "status": "FOLGA",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "BIANCA",
+        "GUSTAVO",
+        "PATRICIA"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "day": 28,
+      "weekday": "segunda",
+      "status": "TRABALHO",
+      "start_time": "14:00",
+      "end_time": "22:00",
+      "colegas": [
+        "GUSTAVO",
+        "MATHEUS"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "day": 29,
       "weekday": "terça",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
-        "GUSTAVO",
+        "BIANCA",
+        "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-25",
-      "day": 25,
+      "date": "2026-12-30",
+      "day": 30,
       "weekday": "quarta",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "MATHEUS"
-      ]
-    },
-    {
-      "date": "2026-11-26",
-      "day": 26,
-      "weekday": "quinta",
       "status": "FOLGA",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
         "BIANCA",
         "GUSTAVO",
-        "MATHEUS",
         "PATRICIA"
       ]
     },
     {
-      "date": "2026-11-27",
-      "day": 27,
-      "weekday": "sexta",
+      "date": "2026-12-31",
+      "day": 31,
+      "weekday": "quinta",
       "status": "TRABALHO",
       "start_time": "14:00",
       "end_time": "22:00",
       "colegas": [
-        "BIANCA",
-        "GUSTAVO",
-        "MATHEUS",
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-28",
-      "day": 28,
-      "weekday": "sábado",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA"
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "day": 29,
-      "weekday": "domingo",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "PATRICIA"
-      ]
-    },
-    {
-      "date": "2026-11-30",
-      "day": 30,
-      "weekday": "segunda",
-      "status": "TRABALHO",
-      "start_time": "14:00",
-      "end_time": "22:00",
-      "colegas": [
-        "BIANCA",
-        "GUSTAVO",
         "MATHEUS"
       ]
     }
