@@ -136,23 +136,29 @@ git push
 O `calendario.ics` é sempre gerado a partir do JSON mais recente em
 `backend/calendars/` (ou de um arquivo chamado `calendario.json`, se existir).
 
-### Quem está no mesmo bloco
+### Formato dos eventos no ICS (Trabalho e Folga)
 
 Cada dia do JSON carrega a lista `colegas`: as pessoas que estão de turno
-**no mesmo dia e no mesmo horário** do funcionário. Isso aparece na descrição
-do evento no Google Agenda:
+**no mesmo dia e no mesmo horário** do funcionário. O gerador (`script_gera_ics.py` e `backend/bridge.py`) cria eventos determinísticos para todos os dias do mês:
 
-```
-Escala de Trabalho
-Turno: 14x22
-Com o time: BIANCA, MATHEUS, PATRICIA
-Periodo: 01/11/2026 - 30/11/2026
+- **Dias de trabalho** (`🏢 <NOME>`, horário do turno, `TRANSP: OPAQUE` / Ocupado):
+```text
+Trabalho — 14:00 às 22:00 (Turno 14x22)
+Com o time: GUSTAVO, MATHEUS, PATRICIA
+Mês: Dezembro 2026
 ```
 
-A lista é recalculada a cada publicação, então acompanha mudanças de escala.
+- **Dias de folga / feriado / férias** (`🌴 Folga`, `🎉 Feriado`, `🏖️ Férias`, etc., evento de dia inteiro `VALUE=DATE`, `TRANSP: TRANSPARENT` / Disponível):
+```text
+Folga — Turno 14x22
+No turno hoje: BIANCA, GUSTAVO, MATHEUS, PATRICIA
+Mês: Dezembro 2026
+```
+
+A lista de colegas é recalculada a cada publicação, então acompanha mudanças de escala.
 Linhas de resumo da planilha (ex.: `Total Funcionários: 13`) são ignoradas.
 
-*Nota: O Google Agenda pode levar de 8h a 24h para atualizar automaticamente. Para forçar a atualização imediata ao adicionar, use `.../calendario.ics?v=1`.*
+*Nota: O Google Agenda pode levar de 8h a 24h para atualizar assinaturas por URL. Para forçar a atualização imediata ao adicionar, use `.../calendario.ics?v=1`. Para exibir a agenda assinada no GNOME Calendar via CalDAV, marque-a em `https://calendar.google.com/calendar/syncselect` (ou assine a URL diretamente no GNOME Calendar em **Adicionar calendário → A partir da Web**).*
 
 ## 📂 Estrutura de Pastas
 
