@@ -231,71 +231,95 @@ class EscalaBridge:
 
         name = data.get("name", "Funcionario")
         turno = data.get("turno", "N/A")
+        month_name = (data.get("month_name") or "").strip()
+
+        status_labels = {
+            "FOLGA": ("🌴 Folga", "Folga"),
+            "FOLGA_COMPENSACAO": ("🌴 Folga (Compensação)", "Folga de Compensação"),
+            "FERIADO": ("🎉 Feriado", "Feriado"),
+            "FERIAS": ("🏖️ Férias", "Férias"),
+            "DISPENSA_MEDICA": ("🏥 Dispensa Médica", "Dispensa Médica"),
+            "AUSENTE": ("⚪ Ausente", "Ausente"),
+        }
 
         eventos = []
+        datas_validas = []
         for item in data.get("escala", []):
-            if item.get("status") != "TRABALHO":
-                continue
+            status = item.get("status") or "FOLGA"
             data_str = item.get("date")
             hora_inicio = item.get("start_time", "08:00")
             hora_fim = item.get("end_time", "17:00")
+            colegas = item.get("colegas") or []
 
             try:
                 data_obj = datetime.strptime(data_str, "%Y-%m-%d").date()
-                start_time_obj = datetime.strptime(hora_inicio, "%H:%M").time()
-                end_time_obj = datetime.strptime(hora_fim, "%H:%M").time()
+                datas_validas.append(data_obj)
 
-                start_dt = local_tz.localize(datetime.combine(data_obj, start_time_obj)).astimezone(timezone.utc)
-                end_dt = local_tz.localize(datetime.combine(data_obj, end_time_obj)).astimezone(timezone.utc)
+                if status == "TRABALHO":
+                    start_time_obj = datetime.strptime(hora_inicio, "%H:%M").time()
+                    end_time_obj = datetime.strptime(hora_fim, "%H:%M").time()
 
-                if end_time_obj < start_time_obj:
-                    end_dt += timedelta(days=1)
+                    start_dt = local_tz.localize(datetime.combine(data_obj, start_time_obj)).astimezone(timezone.utc)
+                    end_dt = local_tz.localize(datetime.combine(data_obj, end_time_obj)).astimezone(timezone.utc)
 
-                eventos.append((data_str, start_dt, end_dt, item.get("colegas") or []))
+                    if end_time_obj < start_time_obj:
+                        end_dt += timedelta(days=1)
+
+                    eventos.append(("TRABALHO", data_str, data_obj, start_dt, end_dt, hora_inicio, hora_fim, colegas))
+                else:
+                    eventos.append((status, data_str, data_obj, None, None, hora_inicio, hora_fim, colegas))
             except Exception as e:
                 print(f"Erro ao processar dia {data_str}: {e}")
 
         if not eventos:
             return cal.to_ical()
 
-        inicio = min(e[1] for e in eventos)
-        fim = max(e[1] for e in eventos)
-        stamp = fim
-        periodo = (
-            inicio.astimezone(local_tz).strftime("%d/%m/%Y")
-            + " - "
-            + fim.astimezone(local_tz).strftime("%d/%m/%Y")
-        )
+        inicio_data = min(datas_validas)
+        fim_data = max(datas_validas)
+        stamp = local_tz.localize(datetime.combine(fim_data, datetime.strptime("23:59", "%H:%M").time())).astimezone(timezone.utc)
+        periodo = f"{inicio_data.strftime('%d/%m/%Y')} - {fim_data.strftime('%d/%m/%Y')}"
         safe_name = "".join(c for c in name if c.isalnum())
 
-        for data_str, start_dt, end_dt, colegas in eventos:
-            if colegas:
-                linhas = [
-                    "Escala de Trabalho",
-                    f"Turno: {turno}",
-                    "Com o time: " + ", ".join(colegas),
-                    f"Periodo: {periodo}",
-                ]
-            else:
-                linhas = ["Escala de Trabalho", f"Turno: {turno}", f"Periodo: {periodo}"]
-            descricao = "\n".join(linhas)
-
+        for status, data_str, data_obj, start_dt, end_dt, hora_inicio, hora_fim, colegas in eventos:
             event = Event()
-            event.add('summary', f'🏢 {name}')
-            event.add('description', descricao)
+            if status == "TRABALHO":
+                linhas = [f"Trabalho — {hora_inicio} às {hora_fim} (Turno {turno})"]
+                if colegas:
+                    linhas.append("Com o time: " + ", ".join(colegas))
+                linhas.append(f"Mês: {month_name}" if month_name else f"Período: {periodo}")
+                descricao = "\n".join(linhas)
 
-            event.add('dtstart', start_dt)
-            event.add('dtend', end_dt)
-            event.add('dtstamp', stamp)
+                event.add('summary', f'🏢 {name}')
+                event.add('description', descricao)
+                event.add('dtstart', start_dt)
+                event.add('dtend', end_dt)
+                event.add('dtstamp', stamp)
+                event.add('uid', f"{data_str}-{safe_name}@escala.web.ryse.io")
+                event.add('transp', 'OPAQUE')
 
-            uid = f"{data_str}-{safe_name}@escala.web.ryse.io"
-            event.add('uid', uid)
+                hash_input = f"{start_dt.isoformat()}{end_dt.isoformat()}{descricao}"
+            else:
+                summary_label, desc_label = status_labels.get(status, ("🌴 Folga", "Folga"))
+                linhas = [f"{desc_label} — Turno {turno}"]
+                if colegas:
+                    linhas.append("No turno hoje: " + ", ".join(colegas))
+                linhas.append(f"Mês: {month_name}" if month_name else f"Período: {periodo}")
+                descricao = "\n".join(linhas)
 
-            content_hash = zlib.crc32(f"{start_dt.isoformat()}{end_dt.isoformat()}{descricao}".encode("utf-8"))
+                event.add('summary', summary_label)
+                event.add('description', descricao)
+                event.add('dtstart', data_obj)
+                event.add('dtend', data_obj + timedelta(days=1))
+                event.add('dtstamp', stamp)
+                event.add('uid', f"{data_str}-{safe_name}-folga@escala.web.ryse.io")
+                event.add('transp', 'TRANSPARENT')
+
+                hash_input = f"{data_obj.isoformat()}{summary_label}{descricao}"
+
+            content_hash = zlib.crc32(hash_input.encode("utf-8"))
             sequence_num = content_hash % 100000
 
             event.add('status', 'CONFIRMED')
-            event.add('transp', 'OPAQUE')
             event.add('sequence', sequence_num)
             event.add('last-modified', stamp)
 
